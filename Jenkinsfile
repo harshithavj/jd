@@ -13,17 +13,17 @@ pipeline{
        }
        stage('2. Application Build and Test'){
          steps{
-           bat 'python app.py'
+           bat '"C:\\Users\\j\\AppData\\Local\\Programs\\Python\\Python310\\python.exe" app.py'
          }
        }
        stage('3. Build and Docker Tag Image'){
          steps{
-           bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+           bat """ "C:/Users/j/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."""
          }
        }
        stage('4. Push Image to Registry'){
          steps{
-           bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+           bat """ "C:/Users/j/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}  """
          }
        }
      }
